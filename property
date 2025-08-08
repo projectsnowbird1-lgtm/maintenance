@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Snowbird</title>
+  <!-- Tailwind via CDN (no build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-sky-50 text-gray-800">
+  <header class="px-6 py-4 flex items-center justify-between bg-white shadow">
+    <h1 class="font-bold text-xl">Snowbird</h1>
+    <nav class="flex gap-4 text-sm">
+      <button data-route="home" class="route">Home</button>
+      <button data-route="onboarding" class="route">Onboarding</button>
+      <button data-route="dashboard" class="route">Dashboard</button>
+      <button data-route="taskhub" class="route">Task Hub</button>
+      <button data-route="maintenance" class="route">Maintenance</button>
+      <button data-route="concierge" class="route">Concierge</button>
+      <button data-route="pricing" class="route">Pricing</button>
+      <button data-route="admin" class="route">Admin</button>
+    </nav>
+  </header>
+
+  <main id="view" class="p-6 max-w-4xl mx-auto">
+    <!-- HOME -->
+    <section id="page-home" class="page">
+      <div class="min-h-[50vh] flex flex-col items-center justify-center text-center">
+        <h2 class="text-5xl font-bold mb-4">Live in Two Places, Seamlessly</h2>
+        <p class="text-lg mb-6 max-w-xl">
+          Task checklists, concierge help, property maintenance—everything you need for seasonal living.
+        </p>
+        <button data-route="onboarding" class="route bg-sky-600 hover:bg-sky-700 text-white px-6 py-3 rounded-full text-lg">
+          Get Started
+        </button>
+      </div>
+    </section>
+
+    <!-- ONBOARDING -->
+    <section id="page-onboarding" class="page hidden">
+      <h2 class="text-3xl font-semibold mb-4">Onboarding</h2>
+
+      <!-- Step 1 -->
+      <div id="ob-step1" class="grid gap-4 max-w-md">
+        <input id="homeA" class="border p-2 rounded" placeholder="Primary Home (e.g. Chicago, IL)" />
+        <input id="homeB" class="border p-2 rounded" placeholder="Secondary Home (e.g. Sarasota, FL)" />
+        <button id="ob-next" class="bg-sky-600 text-white rounded px-4 py-2 w-fit">Next</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="ob-step2" class="grid gap-4 max-w-md hidden mt-6">
+        <p class="text-sm text-gray-600">Which months do you stay at your secondary home?</p>
+        <div id="months" class="flex flex-wrap gap-2"></div>
+        <div class="flex gap-2">
+          <button id="ob-back" class="border rounded px-4 py-2">Back</button>
+          <button id="finishOnboarding" class="bg-sky-600 text-white rounded px-4 py-2">Finish</button>
+        </div>
+        <p id="ob-msg" class="text-green-600 hidden">Profile saved. Redirecting…</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page hidden">
+      <h2 class="text-3xl font-bold mb-2">Welcome to Snowbird</h2>
+      <p class="text-gray-700 mb-6">Your seasonal lifestyle command center.</p>
+      <div id="profile" class="mb-6 text-sm"></div>
+      <ul class="space-y-2">
+        <li class="p-4 bg-white shadow rounded">✅ Mail forwarding setup</li>
+        <li class="p-4 bg-white shadow rounded">✅ Utilities pause checklist</li>
+        <li class="p-4 bg-white shadow rounded">☐ Prescription transfer</li>
+        <li class="p-4 bg-white shadow rounded">☐ Storage reservation</li>
+      </ul>
+    </section>
+
+    <!-- TASK HUB -->
+    <section id="page-taskhub" class="page hidden">
+      <h2 class="text-3xl font-bold mb-4">Task Hub</h2>
+      <p class="text-gray-600 mb-6">Smart checklists for seasonal transitions.</p>
+      <div id="taskCategories" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- MAINTENANCE -->
+    <section id="page-maintenance" class="page hidden">
+      <h2 class="text-3xl font-bold mb-4">Property Maintenance</h2>
+
+      <!-- Report an issue -->
+      <div class="bg-white p-4 rounded shadow mb-6">
+        <h3 class="text-xl font-semibold mb-3">Report an Issue</h3>
+        <div class="grid gap-3 max-w-xl">
+          <select id="mntType" class="border p-2 rounded">
+            <option value="">Select type…</option>
+            <option>Plumbing</option>
+            <option>Electrical</option>
+            <option>HVAC</option>
+            <option>Security</option>
+            <option>General Repair</option>
+          </select>
+          <textarea id="mntDesc" class="border p-2 rounded" rows="3" placeholder="Describe the problem…"></textarea>
+          <input id="mntPhoto" type="file" accept="image/*" class="border p-2 rounded" />
+          <button id="mntSubmit" class="bg-sky-600 text-white rounded px-4 py-2 w-fit">Create Work Order</button>
+          <p id="mntMsg" class="text-green-600 hidden">✅ Work order created.</p>
+        </div>
+      </div>
+
+      <!-- Vendor search -->
+      <div class="bg-white p-4 rounded shadow mb-6">
+        <h3 class="text-xl font-semibold mb-3">Find a Pro</h3>
+        <div class="grid gap-3 max-w-xl">
+          <select id="vendorCategory" class="border p-2 rounded">
+            <option value="plumber">Plumber</option>
+            <option value="electrician">Electrician</option>
+            <option value="hvac">HVAC</option>
+            <option value="handyman">Handyman</option>
+            <option value="security">Security</option>
+          </select>
+          <input id="vendorCity" class="border p-2 rounded" placeholder="City, State (e.g., Sarasota, FL)" />
+          <button id="vendorSearch" class="bg-sky-600 text-white rounded px-4 py-2 w-fit">Search Nearby</button>
+        </div>
+      </div>
+
+      <!-- Work orders -->
+      <div>
+        <h3 class="text-xl font-semibold mb-3">Open Work Orders</h3>
+        <div id="workOrders" class="grid gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CONCIERGE -->
+    <section id="page-concierge" class="page hidden">
+      <h2 class="text-3xl font-bold mb-4">Concierge Desk</h2>
+      <p class="text-gray-600 mb-6">Ask us anything — insurance, healthcare, travel, logistics.</p>
+      <form id="conciergeForm" class="max-w-md">
+        <textarea class="w-full border p-3 rounded h-32 mb-4" placeholder="How can we help you today?" required></textarea>
+        <button class="w-full bg-sky-600 text-white py-2 rounded">Submit Request</button>
+      </form>
+      <p id="conciergeThanks" class="text-green-600 mt-3 hidden">Thanks! A concierge will follow up shortly.</p>
+    </section>
+
+    <!-- PRICING -->
+    <section id="page-pricing" class="page hidden">
+      <h2 class="text-3xl font-bold text-center mb-8">Choose Your Plan</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="border rounded p-6 bg-white shadow">
+          <h3 class="text-xl font-semibold mb-2">Monthly</h3>
+          <p class="text-2xl mb-4">$29/mo</p>
+          <ul class="list-disc list-inside mb-4 text-gray-700">
+            <li>Full access to Task Hub</li>
+            <li>Concierge messaging</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#" class="block text-center bg-sky-600 text-white py-2 rounded">Subscribe</a>
+        </div>
+        <div class="border rounded p-6 bg-white shadow">
+          <h3 class="text-xl font-semibold mb-2">Annual</h3>
+          <p class="text-2xl mb-4">$290/yr</p>
+          <ul class="list-disc list-inside mb-4 text-gray-700">
+            <li>2 months free</li>
+            <li>All monthly features included</li>
+          </ul>
+          <a href="#" class="block text-center bg-sky-600 text-white py-2 rounded">Subscribe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="page-admin" class="page hidden">
+      <h2 class="text-3xl font-bold mb-6">Admin Panel</h2>
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-2">Captured Leads</h3>
+        <ul class="list-disc list-inside text-gray-700">
+          <li>chris@example.com</li>
+          <li>dana@icloud.com</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold mb-2">Concierge Requests</h3>
+        <ul class="space-y-2">
+          <li class="border p-3 rounded bg-white shadow">Can I stay in the US for 180 days on a visitor visa?</li>
+          <li class="border p-3 rounded bg-white shadow">What’s the best mail forwarding partner in Florida?</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="px-6 py-8 text-center text-xs text-gray-500">
+    © <span id="year"></span> Snowbird
+  </footer>
+
+  <script>
+    // --- Simple SPA Router (hash-based) ---
+    const pages = ["home","onboarding","dashboard","taskhub","maintenance","concierge","pricing","admin"];
+    function show(route) {
+      if (!pages.includes(route)) route = "home";
+      pages.forEach(p => {
+        const el = document.getElementById("page-" + p);
+        if (el) el.classList.toggle("hidden", p !== route);
+      });
+      document.querySelectorAll("nav .route").forEach(btn => {
+        btn.classList.toggle("underline", btn.dataset.route === route);
+      });
+      localStorage.setItem("sb_last_route", route);
+    }
+    document.querySelectorAll(".route").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const r = btn.dataset.route || "home";
+        location.hash = r; // bookmarkable & triggers hashchange
+      });
+    });
+    window.addEventListener("hashchange", () => show(location.hash.replace("#","") || "home"));
+    const initial = (location.hash || ("#" + (localStorage.getItem("sb_last_route") || "home"))).replace("#","");
+    show(initial);
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // --- Onboarding logic (robust) ---
+    const obNext = document.getElementById("ob-next");
+    const obBack = document.getElementById("ob-back");
+    const obStep1 = document.getElementById("ob-step1");
+    const obStep2 = document.getElementById("ob-step2");
+    const finishBtn = document.getElementById("finishOnboarding");
+    const monthsWrap = document.getElementById("months");
+    const monthKeys = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    // build month pills once
+    if (monthsWrap && !monthsWrap.hasChildNodes()) {
+      monthKeys.forEach(m => {
+        const b = document.createElement("button");
+        b.textContent = m;
+        b.type = "button";
+        b.className = "px-3 py-1 rounded-full border bg-white text-gray-700";
+        b.addEventListener("click", () => {
+          b.classList.toggle("bg-sky-600");
+          b.classList.toggle("text-white");
+          b.classList.toggle("bg-white");
+          b.classList.toggle("text-gray-700");
+        });
+        monthsWrap.appendChild(b);
+      });
+    }
+
+    obNext?.addEventListener("click", () => {
+      const a = document.getElementById("homeA").value.trim();
+      const b = document.getElementById("homeB").value.trim();
+      if (!a || !b) return alert("Please enter both homes to continue.");
+      obStep1.classList.add("hidden");
+      obStep2.classList.remove("hidden");
+    });
+
+    obBack?.addEventListener("click", () => {
+      obStep2.classList.add("hidden");
+      obStep1.classList.remove("hidden");
+    });
+
+    function hydrateDashboardProfile() {
+      const profileEl = document.getElementById("profile");
+      try {
+        const p = JSON.parse(localStorage.getItem("snowbird_profile") || "{}");
+        if (profileEl) {
+          profileEl.innerHTML =
+            "<p><b>Primary Home:</b> " + (p.homeA || "—") + "</p>" +
+            "<p><b>Secondary Home:</b> " + (p.homeB || "—") + "</p>" +
+            "<p><b>Months Away:</b> " + ((p.months || []).join(", ") || "—") + "</p>";
+        }
+      } catch {}
+    }
+
+    finishBtn?.addEventListener("click", () => {
+      const a = document.getElementById("homeA").value.trim();
+      const b = document.getElementById("homeB").value.trim();
+      const selectedMonths = Array.from(monthsWrap.querySelectorAll("button"))
+        .filter(btn => btn.classList.contains("bg-sky-600"))
+        .map(btn => btn.textContent);
+      if (!a || !b) return alert("Please enter both homes.");
+      localStorage.setItem("snowbird_profile", JSON.stringify({ homeA: a, homeB: b, months: selectedMonths }));
+      document.getElementById("ob-msg").classList.remove("hidden");
+      // Navigate to dashboard (defensive double-call)
+      setTimeout(() => {
+        location.hash = "dashboard";
+        show("dashboard");
+        hydrateDashboardProfile();
+      }, 400);
+    });
+
+    // When landing on dashboard directly
+    if (initial === "dashboard") hydrateDashboardProfile();
+    window.addEventListener("hashchange", () => {
+      if (location.hash.replace("#","") === "dashboard") hydrateDashboardProfile();
+    });
+
+    // --- Task Hub categories ---
+    const cats = [
+      { title:"Mail Forwarding", tasks:["Setup forwarding","Update billing addresses"] },
+      { title:"Utilities", tasks:["Pause water","Adjust thermostat schedule"] },
+      { title:"Healthcare Continuity", tasks:["Transfer prescriptions","Request medical records"] },
+      { title:"Storage + Transport", tasks:["Book seasonal storage","Ship bike"] }
+    ];
+    const catWrap = document.getElementById("taskCategories");
+    if (catWrap && !catWrap.hasChildNodes()) {
+      cats.forEach(cat => {
+        const card = document.createElement("div");
+        card.className = "bg-white p-4 rounded shadow";
+        card.innerHTML = "<h3 class='text-xl font-semibold mb-2'>" + cat.title + "</h3>";
+        const ul = document.createElement("ul");
+        ul.className = "list-disc list-inside space-y-1";
+        cat.tasks.forEach(t => {
+          const li = document.createElement("li");
+          li.className = "text-gray-700";
+          li.textContent = "☐ " + t;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+        catWrap.appendChild(card);
+      });
+    }
+
+    // --- Maintenance ---
+    const sbKey = "snowbird_work_orders";
+    const readOrders = () => JSON.parse(localStorage.getItem(sbKey) || "[]");
+    const writeOrders = (arr) => localStorage.setItem(sbKey, JSON.stringify(arr));
+
+    function dataURLFromFile(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function createWorkOrder() {
+      const type = document.getElementById("mntType").value.trim();
+      const desc = document.getElementById("mntDesc").value.trim();
+      const file = document.getElementById("mntPhoto").files[0];
+      const photo = await dataURLFromFile(file);
+      if (!type || !desc) return alert("Please select a type and add a description.");
+      const orders = readOrders();
+      const id = Date.now();
+      const status = "new";
+      orders.unshift({ id, type, desc, photo, status, createdAt: new Date().toISOString() });
+      writeOrders(orders);
+      document.getElementById("mntMsg").classList.remove("hidden");
+      document.getElementById("mntType").value = "";
+      document.getElementById("mntDesc").value = "";
+      document.getElementById("mntPhoto").value = "";
+      renderWorkOrders();
+      setTimeout(()=>document.getElementById("mntMsg").classList.add("hidden"), 1500);
+    }
+
+    function renderWorkOrders() {
+      const wrap = document.getElementById("workOrders");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const orders = readOrders();
+      if (!orders.length) {
+        wrap.innerHTML = "<p class='text-gray-500'>No open work orders yet.</p>";
+        return;
+      }
+      orders.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "bg-white p-4 rounded shadow";
+        card.innerHTML = `
+          <div class="flex items-start gap-4">
+            ${o.photo ? `<img src="${o.photo}" alt="photo" class="w-24 h-24 object-cover rounded">` : ""}
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <h4 class="font-semibold">${o.type}</h4>
+                <span class="text-xs px-2 py-1 rounded bg-sky-100">${o.status}</span>
+              </div>
+              <p class="text-sm mt-1">${o.desc}</p>
+              <p class="text-xs text-gray-500 mt-1">Created ${new Date(o.createdAt).toLocaleString()}</p>
+              <div class="mt-3 flex gap-2">
+                <button data-id="${o.id}" class="btn-schedule bg-sky-600 text-white px-3 py-1 rounded text-sm">Schedule</button>
+                <button data-id="${o.id}" class="btn-complete border px-3 py-1 rounded text-sm">Mark Complete</button>
+              </div>
+            </div>
+          </div>`;
+        wrap.appendChild(card);
+      });
+
+      // Wire actions
+      wrap.querySelectorAll(".btn-complete").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = Number(b.getAttribute("data-id"));
+          const orders = readOrders().map(x => x.id === id ? { ...x, status: "completed" } : x);
+          writeOrders(orders); renderWorkOrders();
+        });
+      });
+      wrap.querySelectorAll(".btn-schedule").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = Number(b.getAttribute("data-id"));
+          const orders = readOrders().map(x => x.id === id ? { ...x, status: "scheduled" } : x);
+          writeOrders(orders); renderWorkOrders();
+          const city = document.getElementById("vendorCity")?.value || "";
+          const cat = document.getElementById("vendorCategory")?.value || "handyman";
+          const q = encodeURIComponent(`${cat} near ${city}`.trim());
+          window.open(`https://www.google.com/maps/search/${q}`, "_blank");
+        });
+      });
+    }
+
+    document.getElementById("mntSubmit")?.addEventListener("click", createWorkOrder);
+    document.getElementById("vendorSearch")?.addEventListener("click", () => {
+      const city = document.getElementById("vendorCity").value.trim();
+      const cat = document.getElementById("vendorCategory").value;
+      if (!city) return alert("Enter a city/state first.");
+      const q = encodeURIComponent(`${cat} near ${city}`);
+      window.open(`https://www.google.com/maps/search/${q}`, "_blank");
+    });
+
+    // Initial render for maintenance lists
+    renderWorkOrders();
+
+    // Concierge form
+    const form = document.getElementById("conciergeForm");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("conciergeThanks").classList.remove("hidden");
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
